@@ -11,16 +11,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://xshawalx.github.io/ugc/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://xshawalx.github.io/ugc/packages.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://xshawalx.github.io/fitness/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -22,14 +22,14 @@
 
   for (const s of ["Okay", "Likely Okay", "Suspicious", "Scam"]) {
     const opt = document.createElement("option");
-    opt.value = s; opt.textContent = s;
+    opt.value = s; opt.textContent = "Source: " + s;
     statusSelect.append(opt);
   }
 
   function fact(label, value) {
     const e = node("p", "semak-fact");
     e.style.margin = "0";
-    e.append(node("span", "", label + ": "), document.createTextNode(String(value || "Tidak dinyatakan")));
+    e.append(node("span", "", label + ": "), document.createTextNode(String(value || "Not specified")));
     return e;
   }
   function card(p) {
@@ -38,17 +38,17 @@
     const tag = p.sourceTag || "Not rated";
     const badge = node("span", "semak-chip semak-chip--" + ({
       "Okay":"okay","Likely Okay":"likely","Suspicious":"suspicious","Scam":"scam"
-    }[tag] || "unrated"), tag);
-    badge.title = "Sumber asal / Source opinion — not independently verified";
+    }[tag] || "unrated"), "Source: " + tag);
+    badge.title = "Original source opinion — not independently verified";
     head.append(node("h3","",p.name), badge);
     e.append(head);
     const facts = node("div","semak-facts");
-    facts.append(fact("Asal (menurut sumber)",p.origin),fact("Maklumat lab test (sumber)",p.labTest));
-    facts.append(fact("Tag asal (source opinion)",p.sourceLabel || "Tidak dinyatakan"));
-    facts.append(fact("Penilaian bebas kami",p.opinion || "Belum ada penilaian bebas"));
+    facts.append(fact("Origin (as reported by source)",(p.origin === "Local" ? "Malaysia (local to original source)" : p.origin === "Local / Repack International" ? "Malaysia / international repack (as reported by source)" : p.origin)),fact("Lab test information (source)",p.labTest));
+    facts.append(fact("Original source opinion",p.sourceLabel || "Not specified"));
+    facts.append(fact("Our independent assessment",p.opinion === "Belum ada penilaian bebas" ? "No independent assessment yet" : p.opinion || "No independent assessment yet"));
     e.append(facts);
     e.append(node("p","semak-note","Source attribution only. Not an independent finding or current-batch lab verification. Formula and certification may vary."));
-    const link = node("a","semak-original","Lihat sumber asal & pendapat penulis ↗");
+    const link = node("a","semak-original","Read original source and author’s opinion ↗");
     link.href = p.sourceUrl || db.sourceHome;
     link.target = "_blank"; link.rel = "noopener noreferrer";
     e.append(link);
@@ -58,7 +58,7 @@
   function render() {
     const q = normalized(input.value), filter = statusSelect.value;
     const visible = all.filter(p => p.category === category && (filter === "all" || p.sourceTag === filter) &&
-      (!q || normalized([p.name,p.origin,p.id,p.labTest].join(" ")).includes(q)));
+      (!q || normalized([p.name,p.origin, /^Local/.test(p.origin || "") ? "Malaysia" : "",p.id,p.labTest].join(" ")).includes(q)));
     const listed = visible.slice(0, visibleLimit);
     results.replaceChildren(...listed.map(card));
     counter.textContent = listed.length + " of " + visible.length + " products · Tags are attributed source opinions only.";
@@ -102,6 +102,7 @@
   const confirmation=byId("submission-confirmation");
   const endpoint=String(window.SEMAK_PROTEIN_SUBMISSION_ENDPOINT || "").trim();
   const enabled=window.SEMAK_PROTEIN_SUBMISSION_READY === true && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint);
+  byId("open-submission").hidden = !enabled;
   let pendingNonce="";
   let activeTimer=null;
   const inform=message=>{notice.hidden=false;notice.textContent=message;};
@@ -111,7 +112,7 @@
     form.hidden=false;confirmation.hidden=true;form.reset();
     submit.textContent="Submit for Checking";submit.disabled=!enabled;
     notice.hidden=true;
-    if(!enabled)inform("Borang belum aktif: Google Apps Script perlukan akses awam (Anyone). Please check back after setup.");
+    if(!enabled)inform("Online submissions are not enabled. Please email your request instead.");
   }
   byId("open-submission").addEventListener("click",()=>{
     resetSubmission();
@@ -128,7 +129,7 @@
     cancelTimer();pendingNonce="";
     if(!data || data.status!=="success"){
       submit.disabled=false;submit.textContent="Try Again";
-      inform("Submission belum berjaya. "+(data && data.reference ? data.reference : "Please try later."));
+      inform("Submission could not be confirmed. "+(data && data.reference ? data.reference : "Please try later."));
       return;
     }
     form.hidden=true;confirmation.hidden=false;
@@ -174,7 +175,7 @@
     const nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,20);
     pendingNonce=nonce;byId("request-nonce").value=nonce;
     submit.disabled=true;submit.textContent="Submitting…";
-    inform("Menghantar dan mengesahkan penerimaan. Please wait…");
+    inform("Submitting and verifying receipt…");
     const body=new URLSearchParams(new FormData(form));
     fetch(endpoint,{method:"POST",body,mode:"no-cors",credentials:"omit",cache:"no-store"})
       .catch(()=>{}) // Confirmation is based on server status, not opaque fetch outcome.
