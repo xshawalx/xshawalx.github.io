@@ -44,7 +44,8 @@
     e.append(head);
     const facts = node("div","semak-facts");
     facts.append(fact("Origin (as reported by source)",(p.origin === "Local" ? "Malaysia (local to original source)" : p.origin === "Local / Repack International" ? "Malaysia / international repack (as reported by source)" : p.origin)),fact("Lab test information (source)",p.labTest));
-    facts.append(fact("Original source opinion",p.sourceLabel || "Not specified"));
+    const source = /^(Original source (?:opinion|rating)):\s*(.+)$/.exec(p.sourceLabel || "");
+    facts.append(source ? fact(source[1], source[2]) : fact("Original source opinion", p.sourceLabel));
     facts.append(fact("Our independent assessment",p.opinion === "Belum ada penilaian bebas" ? "No independent assessment yet" : p.opinion || "No independent assessment yet"));
     e.append(facts);
     e.append(node("p","semak-note","Source attribution only. Not an independent finding or current-batch lab verification. Formula and certification may vary."));

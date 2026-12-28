@@ -1,31 +1,36 @@
 # xshawalx.github.io
 
-Minimal personal link-in-bio homepage for Shawal (@xshawalx).
+Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript on GitHub Pages. No framework and no build step in this repo.
 
-## Visual system
+## Pages and where they live
 
-The homepage now follows the softer visual language used by MacamTu:
+| Route | Source |
+|---|---|
+| `/` | `index.html` (links are edited directly in this file) |
+| `/fitness/` | `fitness/index.html` |
+| `/fitness/semak-protein/` (Protein Check) | `fitness/semak-protein/`, data in `data/catalog.js` |
+| `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
+| `/ugc/` | Separate repo: `xshawalx/ugc` |
 
-- Background: `#0d0d0e`
-- Cards: `#171717` / `#1d1d1d`
-- Primary text: `#f5f5f5`
-- Muted text: `#a0a0a0`
-- Accent: `#ff8a1f`
-- Thin translucent borders, restrained gradients and subtle hover motion
-- Poppins for headings/controls and Open Sans for body copy
+`prompts/index.html` in this repo is only a fallback. Edit the library in its own repo.
 
-## Updating links
+## Design
 
-Edit `links.js` for social profiles and support links.
+Dark and minimal. Shared styles: `assets/css/personal-v2.css`.
 
-Current support destinations:
-- PayPal: `https://www.paypal.com/paypalme/noorshawal`
-- Buy Me a Coffee: `https://buymeacoffee.com/xshawalx`
+- Background `#101011`, card `#19191b`, border `#303033`
+- Text `#f5f4f1`, muted `#a9a9ad`, accent `#e8c99e`
+- System fonts, 590px page width, phone first
 
-## Routes
+## Analytics
 
-- Homepage: `https://xshawalx.github.io/`
-- Prompt Library: `https://xshawalx.github.io/prompts/`
-- UGC Portfolio: `https://xshawalx.github.io/ugc/`
+`assets/js/analytics.js` stays off until a GA4 measurement ID is added.
 
-The UGC Portfolio is maintained in its own repository and must not be moved into this repo.
+## Legacy files
+
+Not used by the current home, Fitness or Protein Check pages: `links.js`, root `app.js`, `styles.css`, `styles-v2.css`, `styles-v3.css` and `preview-v2/` (old prototype, which still loads `styles-v3.css`). Check references before removing any of them.
+
+## Rules
+
+- Keep existing URLs working.
+- Never commit secrets, private sheet IDs or visitor data.
