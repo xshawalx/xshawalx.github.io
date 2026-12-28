@@ -10,7 +10,7 @@ Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript o
 | `/fitness/` | `fitness/index.html` |
 | `/fitness/semak-protein/` (Protein Check) | `fitness/semak-protein/`, data in `data/catalog.js` |
 | `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
-| `/ugc/` | Separate repo: `xshawalx/ugc` |
+| `/ugc/` | Retired Dec 2026. `ugc/` only redirects old links to the homepage |
 
 `prompts/index.html` in this repo is only a fallback. Edit the library in its own repo.
 
@@ -24,7 +24,7 @@ Dark and minimal. Shared styles: `assets/css/personal-v2.css`.
 
 ## Analytics
 
-`assets/js/analytics.js` stays off until a GA4 measurement ID is added.
+`assets/js/analytics.js` stays off until a GA4 measurement ID is added. `assets/js/signup.js` (email card) stays off until a Kit form number is added. Both are also loaded by the Prompt Library.
 
 ## Legacy files
 

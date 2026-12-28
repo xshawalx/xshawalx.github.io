@@ -1,5 +1,5 @@
 /*
-  XSHAWALX cross-site analytics (Home, Fitness, UGC, Prompts).
+  XSHAWALX cross-site analytics (Home, Fitness, Prompts).
   One GA4 Web data stream is used for all pages under xshawalx.github.io.
 
   ACTIVATE: insert your real G- measurement ID in the empty string below.
@@ -38,10 +38,17 @@
 
   function sectionFromPath(pathname) {
     if (pathname === "/fitness" || pathname.startsWith("/fitness/")) return "fitness";
-    if (pathname === "/ugc" || pathname.startsWith("/ugc/")) return "ugc";
     if (pathname === "/prompts" || pathname.startsWith("/prompts/")) return "prompts";
     return "home";
   }
+
+  // Prompt Library and sign-up events. Only the event name and prompt slug are sent.
+  const SITE_EVENTS = ["prompt_copy", "open_chatgpt", "open_claude", "open_gemini", "share_prompt", "email_signup"];
+  window.addEventListener("xshawalx:analytics", (event) => {
+    const { event: name, slug } = event.detail || {};
+    if (!SITE_EVENTS.includes(name)) return;
+    window.gtag("event", name, { prompt_slug: String(slug || "none").slice(0, 100) });
+  });
 
   function isShopeeDomain(hostname) {
     // Check hostnames, not substring matches, to avoid lookalike domains.
