@@ -1,0 +1,1 @@
+.steps{margin:0;padding:15px 15px 15px 36px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:14px}.steps li+li{margin-top:9px}.steps strong{color:var(--ink)}.inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.hint{color:var(--muted);font-size:13px}.introcard .submit{min-height:44px}
