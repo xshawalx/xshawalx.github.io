@@ -43,7 +43,7 @@
   }
 
   // Prompt Library and sign-up events. Only the event name and prompt slug are sent.
-  const SITE_EVENTS = ["prompt_copy", "open_chatgpt", "open_claude", "open_gemini", "share_prompt", "email_signup"];
+  const SITE_EVENTS = ["prompt_copy", "open_chatgpt", "open_claude", "open_gemini", "share_prompt", "open_agent", "email_signup"];
   window.addEventListener("xshawalx:analytics", (event) => {
     const { event: name, slug } = event.detail || {};
     if (!SITE_EVENTS.includes(name)) return;
