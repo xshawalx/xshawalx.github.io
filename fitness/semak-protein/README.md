@@ -1,6 +1,6 @@
 # Semak Protein — build, data and submission setup
 
-Public URL: https://xshawalx.github.io/fitness/semak-protein/
+Public URL: https://xshawalx.com/fitness/semak-protein/
 
 ## Status
 - Search page and its curated catalog are deployed from the root GitHub Pages repository.

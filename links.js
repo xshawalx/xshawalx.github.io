@@ -4,8 +4,8 @@
  */
 window.XSHAWALX_LINKS = {
   projects: {
-    prompts: "https://xshawalx.github.io/prompts/",
-    fitness: "https://xshawalx.github.io/fitness/"
+    prompts: "https://xshawalx.com/prompts/",
+    fitness: "https://xshawalx.com/fitness/"
   },
   social: [
     { label: "YouTube", url: "https://www.youtube.com/@xshawalx", icon: "youtube" },

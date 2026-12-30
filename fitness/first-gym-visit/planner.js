@@ -128,7 +128,7 @@
         else out.push(n.textContent);
       });
     });
-    out.push("", "Made with https://xshawalx.github.io/tools/first-gym-visit/");
+    out.push("", "Made with https://xshawalx.com/fitness/first-gym-visit/");
     return out.join("\n");
   }
 

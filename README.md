@@ -1,16 +1,17 @@
 # xshawalx.github.io
 
-Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript on GitHub Pages. No framework. Only the tools list has a small build script.
+Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript on GitHub Pages. No framework.
 
 ## Pages and where they live
 
 | Route | Source |
 |---|---|
 | `/` | `index.html` (links are edited directly in this file) |
-| `/tools/` | Built from `tools/tools.json` with `node scripts/build-tools.mjs` |
-| `/fitness/` and `/agents/` | Redirect to `/tools/` |
-| `/tools/check-protein/` (Protein Check) | `tools/check-protein/`, data in `data.js`. `/fitness/semak-protein/` redirects here |
-| `/tools/first-gym-visit/` (First Gym Visit Planner) | `tools/first-gym-visit/`; answers stay in the visitor's browser |
+| `/agents/` | `agents/index.html`. Each agent has its own folder; `agents/start.js` opens ChatGPT or Claude with the instructions filled in |
+| `/fitness/` | `fitness/index.html`, the list of fitness tools |
+| `/fitness/first-gym-visit/` | First Gym Visit Planner; answers stay in the visitor's browser |
+| `/fitness/check-protein/` | Protein Check, data in `data.js` |
+| `/tools/`, `/tools/first-gym-visit/`, `/fitness/semak-protein/` | Redirects for old links |
 | `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
 | `/ugc/` | Retired Dec 2026. `ugc/` only redirects old links to the homepage |
 
@@ -23,6 +24,14 @@ Dark and minimal. Shared styles: `assets/css/personal-v2.css`.
 - Background `#101011`, card `#19191b`, border `#303033`
 - Text `#f5f4f1`, muted `#a9a9ad`, accent `#e8c99e`
 - System fonts, 590px page width, phone first
+
+## Share buttons
+
+Add `<section data-share="Short text"></section>` to any page that loads `assets/js/share.js`.
+
+## Contact
+
+Instagram only. No email address or contact form on the site.
 
 ## Analytics
 

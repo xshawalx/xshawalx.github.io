@@ -4,8 +4,8 @@
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const PROOF = [
     ["protein", "Protein amount tested", () => data.links.protein],
-    ["banned", "Banned substances tested", () => data.links.banned],
-    ["report", "Brand's lab report", p => data.links.report[p.brand]]
+    ["banned", "Tested for banned substances", () => data.links.banned],
+    ["report", "Brand's own lab report", p => data.links.report[p.brand]]
   ];
   let limit = PAGE;
   $("checked").textContent = new Date(data.checked + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

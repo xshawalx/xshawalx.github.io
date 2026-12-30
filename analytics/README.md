@@ -4,7 +4,7 @@
 
 The single shared script `/assets/js/analytics.js` runs on Home, Fitness, UGC (including Packages) and all generated Prompt Library pages. The real GA4 measurement ID has not yet been provided. Until it is populated, the script intentionally makes no requests and does not track visitors.
 
-**To activate:** create/use one Google Analytics 4 property and one Web data stream for `https://xshawalx.github.io`. Google Analytics > Admin > Data streams > Web > Measurement ID (`G-...`). Edit the one line `const GA4_MEASUREMENT_ID = "";` in `assets/js/analytics.js` (root GitHub repository) to contain that real ID, then deploy the root repository. No other repository needs changing.
+**To activate:** create/use one Google Analytics 4 property and one Web data stream for `https://xshawalx.com`. Google Analytics > Admin > Data streams > Web > Measurement ID (`G-...`). Edit the one line `const GA4_MEASUREMENT_ID = "";` in `assets/js/analytics.js` (root GitHub repository) to contain that real ID, then deploy the root repository. No other repository needs changing.
 
 ## Metrics
 
@@ -13,7 +13,7 @@ The single shared script `/assets/js/analytics.js` runs on Home, Fitness, UGC (i
 3. To break down clicks by products in GA4 reports, add event-scoped custom dimensions under Admin > Custom definitions: `product_slug`, `product_name`, `product_category`, `page_section`. In Explore, use `Event name` and the custom dimensions with `Event count` filtered to `shopee_click`. Register dimensions early because GA4 custom dimensions generally do not backfill historical data.
 4. `fitness.js` sets non-sensitive data attributes on actual product CTAs. The shared script listens for Shopee link clicks, including dynamically generated products and later product pages. Do not add an extra gtag event in fitness.js or it would double count. An existing internal `xshawalx:analytics` browser event is not sent separately to GA4.
 5. GA4 may also automatically collect outbound `click` events through Enhanced Measurement. Count **only `shopee_click`** for Shopee product-click reporting, to avoid confusing generic outbound-click counts with the custom event.
-6. A single Google Analytics Web stream across one hostname supports all four projects. For sharing from Threads, use tagged links such as `https://xshawalx.github.io/fitness/?utm_source=threads&utm_medium=social&utm_campaign=fitness`.
+6. A single Google Analytics Web stream across one hostname supports all four projects. For sharing from Threads, use tagged links such as `https://xshawalx.com/fitness/?utm_source=threads&utm_medium=social&utm_campaign=fitness`.
 
 ## Privacy and limitations
 

@@ -1,8 +1,0 @@
-[
-  { "group": "Career", "icon": "R", "name": "Resume Builder", "url": "/prompts/resume-builder/", "text": "Answer questions about your real work, then get a resume you can defend.", "words": "cv ats job" },
-  { "group": "Career", "icon": "J", "name": "Job Search", "url": "/prompts/job-search-task/", "text": "Find open jobs scored against what you want.", "words": "vacancy hiring career" },
-  { "group": "Career", "icon": "I", "name": "Interview Review", "url": "/prompts/interview-performance-review/", "text": "See which answers were weak, then practise them.", "words": "mock practice questions" },
-  { "group": "Career", "icon": "U", "name": "Interview to Resume", "url": "/prompts/interview-to-resume-improvement/", "text": "Add the real experience you explained in an interview but forgot to write down.", "words": "cv update" },
-  { "group": "Fitness", "icon": "G", "name": "First Gym Visit Planner", "url": "/tools/first-gym-visit/", "text": "Answer 5 questions and get a day 1 plan.", "words": "beginner workout anxiety machines" },
-  { "group": "Fitness", "icon": "P", "name": "Protein Check", "url": "/tools/check-protein/", "text": "See which protein powders have test proof you can open.", "words": "gym whey mass gainer supplement lab test" }
-]

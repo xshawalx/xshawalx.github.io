@@ -1,6 +1,6 @@
 # XSHAWALX Fitness — What I Use
 
-Public URL: https://xshawalx.github.io/fitness/
+Public URL: https://xshawalx.com/fitness/
 
 This lightweight static site lives inside the root Pages repository `xshawalx/xshawalx.github.io`, not a fourth deployment. It inherits the homepage tokens and fonts through `/styles-v3.css` and shares a single navigation stylesheet at `/assets/css/shared-nav.css`.
 
