@@ -9,6 +9,7 @@ Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript o
 | `/` | `index.html` (links are edited directly in this file) |
 | `/fitness/` | `fitness/index.html` |
 | `/fitness/semak-protein/` (Protein Check) | `fitness/semak-protein/`, data in `data/catalog.js` |
+| `/tools/first-gym-visit/` (First Gym Visit Planner) | `tools/first-gym-visit/`; answers stay in the visitor's browser |
 | `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
 | `/ugc/` | Retired Dec 2026. `ugc/` only redirects old links to the homepage |
 
