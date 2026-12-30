@@ -19,7 +19,7 @@ Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript o
 
 ## Design
 
-Dark and minimal. Shared styles: `assets/css/personal-v2.css`.
+Dark and minimal. One stylesheet for every page, AI Prompts included: `assets/css/site.css`. Links are grouped lists, not separate boxes. One main button style.
 
 - Background `#101011`, card `#19191b`, border `#303033`
 - Text `#f5f4f1`, muted `#a9a9ad`, accent `#e8c99e`
