@@ -7,6 +7,9 @@
   "use strict";
   const KIT_FORM_ID = ""; // digits only
   if (!/^\d+$/.test(KIT_FORM_ID)) return;
+  const ACTION = "https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions";
+  // Sign-up boxes that are part of a page (for example on /tools/) stay hidden until the form is connected.
+  document.querySelectorAll("[data-signup]").forEach(box => { box.querySelector("form").action = ACTION; box.hidden = false; });
 
   const WAIT = 2 * 60 * 1000, SNOOZE = 7 * 24 * 60 * 60 * 1000;
   const read = (store, key) => { try { return window[store].getItem(key); } catch { return null; } };
@@ -38,7 +41,7 @@
       '<input id="signup-email" name="email_address" type="email" autocomplete="email" required maxlength="200">' +
       '<button type="submit" class="signup-send">Keep me posted</button></form>';
     const form = card.querySelector("form");
-    form.action = "https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions";
+    form.action = ACTION;
     const close = () => { card.remove(); document.removeEventListener("keydown", onKey); };
     const onKey = event => { if (event.key === "Escape") close(); };
     card.querySelector(".signup-close").addEventListener("click", close);

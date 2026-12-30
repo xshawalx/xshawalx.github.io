@@ -1,0 +1,27 @@
+/* First Gym Visit Planner. Shared colours come from personal-v2.css. */
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 9px;font-weight:620;font-size:15px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{margin:0;position:relative}
+.choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choices span{display:flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid #414145;border-radius:10px;background:var(--card);font-size:14px;color:var(--ink)}
+.choices input:checked+span{border-color:var(--accent);background:var(--accent);color:#111112;font-weight:650}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+#plan{scroll-margin-top:16px;outline:none;border-top:1px solid var(--line);padding-top:26px}
+.goal{margin:0 0 14px;font-size:19px;line-height:1.4;font-weight:620;letter-spacing:-.01em}
+.step{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:15px;margin:0 0 9px}
+.step h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:16px}
+.step h3 small{color:var(--accent);font-size:13px;font-weight:500;white-space:nowrap}
+.step p{margin:0 0 9px;color:#d2d1cf;font-size:14px}
+.step p:last-child{margin-bottom:0}
+.step q{display:block;quotes:none;margin:0 0 8px;padding:10px 12px;border-radius:9px;background:#29292d;color:var(--ink);font-size:14px}
+.check{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;font-size:14px;color:var(--ink)}
+.check input{flex:none;width:21px;height:21px;min-height:0;margin:0;accent-color:var(--accent)}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.move{border-top:1px solid var(--line);padding:12px 0 13px}
+.move strong{display:block;font-size:15px}.move small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.move a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.log label{margin:0;color:var(--muted)}.log input{margin-top:4px}
+.planbuttons{display:grid;gap:8px;margin-top:14px}.planbuttons button{margin:0;min-height:48px}
+#clear{border:1px solid #414145;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.step textarea{min-height:64px}

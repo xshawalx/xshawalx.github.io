@@ -1,15 +1,16 @@
 # xshawalx.github.io
 
-Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript on GitHub Pages. No framework and no build step in this repo.
+Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript on GitHub Pages. No framework. Only the tools list has a small build script.
 
 ## Pages and where they live
 
 | Route | Source |
 |---|---|
 | `/` | `index.html` (links are edited directly in this file) |
-| `/tools/` | `tools/index.html`, the list of every tool |
+| `/tools/` | Built from `tools/tools.json` with `node scripts/build-tools.mjs` |
 | `/fitness/` and `/agents/` | Redirect to `/tools/` |
-| `/fitness/semak-protein/` (Protein Check) | `fitness/semak-protein/`, data in `data/catalog.js` |
+| `/tools/check-protein/` (Protein Check) | `tools/check-protein/`, data in `data.js`. `/fitness/semak-protein/` redirects here |
+| `/tools/first-gym-visit/` (First Gym Visit Planner) | `tools/first-gym-visit/`; answers stay in the visitor's browser |
 | `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
 | `/ugc/` | Retired Dec 2026. `ugc/` only redirects old links to the homepage |
 

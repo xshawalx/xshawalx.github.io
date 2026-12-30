@@ -1,0 +1,12 @@
+/* Protein Check. Shared colours come from personal-v2.css. */
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.count{margin:12px 0 8px!important;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 15px;margin:0 0 9px}
+.item h3{margin:0;font-size:16px}.item .brand{margin:0 0 9px;color:var(--muted);font-size:13px}
+.item .region{margin:7px 0 0;color:var(--muted);font-size:13px}
+.proof{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid var(--line);font-size:14px}
+.proof span::before{content:"✓";color:var(--accent);margin-right:8px;font-weight:700}
+.proof a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.more{width:100%;min-height:48px;border:1px solid #414145;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.meanings p{margin:0;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.meanings strong{display:block;color:var(--ink)}
+.introcard ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}.introcard li+li{margin-top:7px}
