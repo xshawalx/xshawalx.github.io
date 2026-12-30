@@ -7,7 +7,8 @@ Personal website for Shawal (@xshawalx). Static HTML, CSS and plain JavaScript o
 | Route | Source |
 |---|---|
 | `/` | `index.html` (links are edited directly in this file) |
-| `/fitness/` | `fitness/index.html` |
+| `/tools/` | `tools/index.html`, the list of every tool |
+| `/fitness/` and `/agents/` | Redirect to `/tools/` |
 | `/fitness/semak-protein/` (Protein Check) | `fitness/semak-protein/`, data in `data/catalog.js` |
 | `/prompts/` (AI Prompt Library) | Separate repo: `xshawalx/prompts` |
 | `/ugc/` | Retired Dec 2026. `ugc/` only redirects old links to the homepage |
