@@ -13,21 +13,22 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } };
 
   // Each day: name, what it trains, then 4 exercises for each kind of gym. 30 to 45 minutes uses the first 3.
-  // An exercise is [name, YouTube search, what to log, example].
-  const REPS = ["Reps", "12, 12"], HOLD = ["Seconds", "15, 15"];
+  // An exercise is [name, boxes to log]. Without boxes, a machine gets SEAT and a dumbbell exercise gets LOAD.
+  const W = ["Weight", "10 kg", "-w"], N = ["Reps", "12, 12", "-r"], S = ["Seat setting", "4", "-s"];
+  const SEAT = [W, N, S], LOAD = [W, N], BODY = [N], HOLD = [["Seconds", "15, 15", "-r"]];
   const DAYS = {
     1: { name: "Push", about: "Chest, shoulders and the back of your arms.",
-      machines: [["Chest press machine"], ["Shoulder press machine"], ["Cable triceps pushdown"], ["Chest fly machine"]],
-      dumbbells: [["Dumbbell floor press"], ["Seated dumbbell shoulder press"], ["Dumbbell overhead triceps extension"], ["Wall push-up"]] },
+      machines: [["Chest press machine"], ["Shoulder press machine"], ["Cable triceps pushdown", LOAD], ["Chest fly machine"]],
+      dumbbells: [["Dumbbell floor press"], ["Seated dumbbell shoulder press"], ["Dumbbell overhead triceps extension"], ["Wall push-up", BODY]] },
     2: { name: "Pull", about: "Your back and the front of your arms.",
       machines: [["Lat pulldown"], ["Seated row machine"], ["Biceps curl machine"], ["Rear delt fly machine"]],
       dumbbells: [["One-arm dumbbell row"], ["Dumbbell biceps curl"], ["Dumbbell rear delt fly"], ["Dumbbell hammer curl"]] },
     3: { name: "Legs", about: "The front and back of your legs, and your calves.",
       machines: [["Leg press machine"], ["Seated leg curl machine"], ["Leg extension machine"], ["Calf raise machine"]],
-      dumbbells: [["Goblet squat to a bench"], ["Low step-up"], ["Standing calf raise"], ["Light dumbbell Romanian deadlift"]] },
+      dumbbells: [["Goblet squat to a bench"], ["Low step-up", BODY], ["Standing calf raise", BODY], ["Light dumbbell Romanian deadlift"]] },
     4: { name: "Glutes and core", about: "Your glutes and your middle. An easier day for tired arms.",
       machines: [["Hip abduction machine"], ["Ab crunch machine"], ["Glute kickback machine"], ["Plank", HOLD]],
-      dumbbells: [["Glute bridge"], ["Dead bug"], ["Plank", HOLD], ["Side-lying leg raise"]] }
+      dumbbells: [["Glute bridge", BODY], ["Dead bug", BODY], ["Plank", HOLD], ["Side-lying leg raise", BODY]] }
   };
   // Ranges, so nobody feels late or too fast.
   const TIMES = {
@@ -70,7 +71,7 @@
   function render(a) {
     steps.replaceChildren(); status.textContent = "";
     const t = TIMES[a.time], day = DAYS[a.day], id = "d" + a.day + "-";
-    const moves = day[a.gear === "dumbbells" ? "dumbbells" : "machines"].slice(0, t.count);
+    const gear = a.gear === "dumbbells" ? "dumbbells" : "machines", moves = day[gear].slice(0, t.count);
     $("plan-title").textContent = "Day " + a.day + ": " + day.name;
     $("goal").textContent = day.about + " Try " + t.count + " exercises, write down what you did, go home. That's a win.";
 
@@ -81,14 +82,14 @@
     s.append(el("p", "Any order is fine. For each one, do " + t.rounds + " of 10 to 15 slow reps and rest about a minute between rounds. Pick a weight you can control without twisting or jerking."));
     if (moves.some(m => m[0] === "Plank")) s.append(el("p", "For the plank, hold for 10 to 20 seconds instead."));
     if (a.gear === "unsure") s.append(el("p", "Can't find a machine? Ask the staff, or skip it today."));
-    moves.forEach(([name, unit]) => {
-      const m = el("div", "", "move"), key = id + slug(name), [logName, logHint] = unit || REPS;
+    moves.forEach(([name, boxes = gear === "machines" ? SEAT : LOAD]) => {
+      const m = el("div", "", "move"), key = id + slug(name);
       tick(m, key, name, "name");
       const link = el("a", "Watch how on YouTube \u2197");
       link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " for beginners");
       link.target = "_blank"; link.rel = "noopener noreferrer"; link.setAttribute("aria-label", "Watch how to do " + name + " on YouTube"); m.append(link);
       const log = el("div", "", "log");
-      field(log, key + "-w", "Weight", "10 kg"); field(log, key + "-r", logName, logHint); field(log, key + "-s", "Seat setting", "4");
+      boxes.forEach(([label, hint, end]) => field(log, key + end, label, hint));
       m.append(log); s.append(m);
     });
     s.append(el("p", "Sharp pain? Stop, and ask the staff."));
