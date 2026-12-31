@@ -89,7 +89,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 .hero{text-align:center;padding:26px 0 26px}
 .avatar{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:0 auto 15px;border-radius:50%;overflow:hidden;background:var(--raised);font-size:28px;font-weight:700}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:36px}.handle{margin-top:4px;color:var(--muted);font-size:15px}.hero p.about{max-width:400px;margin:13px auto 0;color:var(--soft)}
-.social{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.social{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--raised);color:var(--ink)}.social svg{width:19px;height:19px}.social b{font:700 21px/1 Georgia,"Times New Roman",serif}.social a:hover{background:var(--accent);color:var(--on)}.social a:focus-visible{border-radius:50%}
 
 /* Ebook card: colours come from the book cover */
