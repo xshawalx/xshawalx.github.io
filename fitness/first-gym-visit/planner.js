@@ -123,7 +123,10 @@
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    saved.answers = read(); save(); render(saved.answers);
+    saved.answers = read();
+    // A new plan starts with empty tick boxes. Weights and notes stay, so nothing typed is lost.
+    for (const k of Object.keys(saved.fields)) if (k.startsWith("d" + saved.answers.day + "-") && saved.fields[k] === true) delete saved.fields[k];
+    save(); render(saved.answers);
     plan.focus({ preventScroll: true }); plan.scrollIntoView();
     window.dispatchEvent(new CustomEvent("xshawalx:analytics", { detail: { event: "plan_made", slug: "first-gym-visit" } }));
   });
