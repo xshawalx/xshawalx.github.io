@@ -89,10 +89,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 .hero{text-align:center;padding:26px 0 26px}
 .avatar{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:0 auto 15px;border-radius:50%;overflow:hidden;background:var(--raised);font-size:28px;font-weight:700}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:36px}.handle{margin-top:4px;color:var(--muted);font-size:15px}.hero p.about{max-width:400px;margin:13px auto 0;color:var(--soft)}
-.youtube{display:grid;grid-template-columns:38px minmax(0,1fr) 20px;align-items:center;gap:13px;min-height:68px;padding:12px 16px;border-radius:14px;background:var(--ink);color:#111112}.youtube:hover{background:var(--accent)}
-.youtube>svg:first-child{width:36px;color:#e0201b}.youtube>svg:last-child{width:20px}.youtube strong{display:block;font-weight:680;line-height:1.35}.youtube small{color:#4c4b48;font-size:14px}
-.social{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:22px}
+.social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 4px;margin-top:26px}@media(min-width:480px){.social{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .social a{display:grid;justify-items:center;gap:7px;padding:6px 0;color:var(--soft);font-size:13px}.social span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--raised);color:var(--ink)}.social svg{width:22px;height:22px}.social b{font:700 25px/1 Georgia,"Times New Roman",serif}.social a:hover span{background:var(--accent);color:var(--on)}
+
+/* Ebook card: colours come from the book cover */
+.hero+.ebook-section{margin-top:0}
+.ebook{display:grid;grid-template-columns:124px minmax(0,1fr);align-items:center;gap:18px;padding:16px;border:1px solid #28503f;border-radius:16px;background:#10291f;color:#fdf3e1}
+.ebook img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.ebook-text{display:grid;gap:7px;font-size:15px;line-height:1.45;color:#d9e2d8}
+.ebook strong{text-wrap:balance;color:#fdf3e1;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:700}.ebook small{color:#efb94a;font-size:14px}
+.ebook-btn{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:4px;padding:8px 12px;border-radius:10px;background:#efb94a;color:#14211a;font-size:16px;font-weight:680;text-align:center}
+.ebook:hover .ebook-btn{background:#fdf3e1}.ebook:focus-visible{border-radius:16px}
+@media(min-width:560px){.ebook{grid-template-columns:168px minmax(0,1fr);gap:26px;padding:22px}.ebook strong{font-size:25px}.ebook-text{font-size:16px;gap:10px}.ebook-btn{justify-self:start;padding-inline:26px}}
 
 /* AI Agents */
 .chat{padding:15px 16px;border-radius:4px 16px 16px 16px;background:var(--raised);font-size:15px}.chat p+p{margin-top:10px}.chat ol{margin:4px 0 0;padding-left:20px}
@@ -107,5 +115,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 .signup h2{margin:0 40px 6px 0}.signup p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .signup-send{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;background:var(--ink);color:#111112;font:inherit;font-weight:650;cursor:pointer}
 .signup-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer}
-@media(max-width:359px){main{padding-inline:15px}.share-row{gap:7px}h1{font-size:30px}.social span{width:44px;height:44px}.social a{font-size:12px}}
+@media(max-width:359px){.ebook{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:13px}.ebook strong{font-size:18px}main{padding-inline:15px}.share-row{gap:7px}h1{font-size:30px}.social span{width:44px;height:44px}.social a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
