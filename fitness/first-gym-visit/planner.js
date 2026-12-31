@@ -12,37 +12,42 @@
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.fields) saved = s; } catch { /* storage blocked */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* storage blocked */ } };
 
-  const MOVES = {
-    machines: [
-      ["Push", "Chest press machine", "chest press machine for beginners"],
-      ["Pull", "Lat pulldown or seated row", "lat pulldown for beginners"],
-      ["Legs", "Leg press machine", "leg press machine for beginners"]
-    ],
-    dumbbells: [
-      ["Push", "Seated dumbbell shoulder press", "seated dumbbell shoulder press for beginners"],
-      ["Pull", "One-arm dumbbell row", "one arm dumbbell row for beginners"],
-      ["Legs", "Goblet squat to a bench", "goblet squat to bench for beginners"]
-    ]
+  // Each day: name, what it trains, then 4 exercises for each kind of gym. 30 to 45 minutes uses the first 3.
+  // An exercise is [name, YouTube search, what to log, example].
+  const REPS = ["Reps", "12, 12"], HOLD = ["Seconds", "15, 15"];
+  const DAYS = {
+    1: { name: "Push", about: "Chest, shoulders and the back of your arms.",
+      machines: [["Chest press machine"], ["Shoulder press machine"], ["Cable triceps pushdown"], ["Chest fly machine"]],
+      dumbbells: [["Dumbbell floor press"], ["Seated dumbbell shoulder press"], ["Dumbbell overhead triceps extension"], ["Wall push-up"]] },
+    2: { name: "Pull", about: "Your back and the front of your arms.",
+      machines: [["Lat pulldown"], ["Seated row machine"], ["Biceps curl machine"], ["Rear delt fly machine"]],
+      dumbbells: [["One-arm dumbbell row"], ["Dumbbell biceps curl"], ["Dumbbell rear delt fly"], ["Dumbbell hammer curl"]] },
+    3: { name: "Legs", about: "The front and back of your legs, and your calves.",
+      machines: [["Leg press machine"], ["Seated leg curl machine"], ["Leg extension machine"], ["Calf raise machine"]],
+      dumbbells: [["Goblet squat to a bench"], ["Low step-up"], ["Standing calf raise"], ["Light dumbbell Romanian deadlift"]] },
+    4: { name: "Glutes and core", about: "Your glutes and your middle. An easier day for tired arms.",
+      machines: [["Hip abduction machine"], ["Ab crunch machine"], ["Glute kickback machine"], ["Plank", HOLD]],
+      dumbbells: [["Glute bridge"], ["Dead bug"], ["Plank", HOLD], ["Side-lying leg raise"]] }
   };
-  // Minutes for: arrive, easy warm-up, 3 exercises, write and leave. Each row adds up to the time chosen.
+  // Ranges, so nobody feels late or too fast.
   const TIMES = {
-    30: { arrive: 5, warm: 5, train: 16, end: 4, rounds: 2 },
-    45: { arrive: 6, warm: 5, train: 28, end: 6, rounds: 3 },
-    60: { arrive: 12, warm: 8, train: 30, end: 10, rounds: 3 }
+    short: { count: 3, warm: "5 min", train: "20 to 25 min", rounds: "2 rounds" },
+    long: { count: 4, warm: "5 to 10 min", train: "30 to 40 min", rounds: "2 to 3 rounds" }
   };
   const WORRY = {
-    watched: ["If you feel watched", "Give your ears a job: a podcast or a playlist. Give your eyes a job: this plan. If someone looks over, they may just want to know if the machine is free."],
-    machines: ["If you're scared of using it wrong", "Watch the video twice: once for the movement, once for the seat and weight settings. Then do your first round with a very light weight."],
-    alone: ["If going alone feels strange", "Lots of people train alone. Put something on your earphones and follow this plan one step at a time. You always know what comes next."],
-    fit: ["If you don't feel fit enough", "You don't need to be fit to start. Pick a weight that feels almost too easy today. Showing up is the win."],
-    busy: ["If the gym is busy", "Don't wait for one exact machine. Do the 3 exercises in any order, or use dumbbells for the one that's taken."]
+    watched: ["If you feel watched", "Give your ears a job, like a podcast. Give your eyes a job: this plan. If someone looks over, they may just want to know if the machine is free."],
+    machines: ["If you're scared of using it wrong", "Watch the video twice: once for the movement, once for the seat and weight settings. Start your first round very light."],
+    alone: ["If going alone feels strange", "Lots of people train alone. Put your earphones on and follow this plan one line at a time."],
+    fit: ["If you don't feel fit enough", "You don't need to be fit to start. Pick a weight that feels almost too easy today."],
+    busy: ["If the gym is busy", "Do the exercises in any order. If one is taken, do the next one and come back."]
   };
+  const slug = t => t.toLowerCase().replace(/[^a-z]+/g, "-");
 
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   function step(title, minutes) {
     const box = el("div", "", "step"), h = el("h3");
     h.append(el("span", title));
-    if (minutes) h.append(el("small", minutes + " min"));
+    if (minutes) h.append(el("small", minutes));
     box.append(h); steps.append(box);
     return box;
   }
@@ -52,8 +57,8 @@
     input.addEventListener("input", () => { saved.fields[id] = input.type === "checkbox" ? input.checked : input.value; save(); });
     return input;
   }
-  function tick(box, id, text) {
-    const label = el("label", "", "check"), input = document.createElement("input");
+  function tick(box, id, text, cls) {
+    const label = el("label", "", "check" + (cls ? " " + cls : "")), input = document.createElement("input");
     input.type = "checkbox"; label.append(keep(input, id), el("span", text)); box.append(label);
   }
   function field(parent, id, name, hint) {
@@ -64,77 +69,61 @@
 
   function render(a) {
     steps.replaceChildren(); status.textContent = "";
-    const t = TIMES[a.time], moves = MOVES[a.gear === "dumbbells" ? "dumbbells" : "machines"];
-    $("goal").textContent = "Your goal today: walk in, try 3 things, write them down, go home. That's a win.";
+    const t = TIMES[a.time], day = DAYS[a.day], id = "d" + a.day + "-";
+    const moves = day[a.gear === "dumbbells" ? "dumbbells" : "machines"].slice(0, t.count);
+    $("plan-title").textContent = "Day " + a.day + ": " + day.name;
+    $("goal").textContent = day.about + " Try " + t.count + " exercises, write down what you did, go home. That's a win.";
 
-    let s = step("Before you go");
-    tick(s, "p1", "Comfortable clothes and proper shoes");
-    tick(s, "p2", "Phone, charged, with earphones");
-    tick(s, "p3", "Water and a small towel");
-    if (a.intro === "unsure") tick(s, "p4", "Message the gym: \u201CDoes my membership include a free intro or trainer session?\u201D");
-    if (a.intro === "yes") tick(s, "p5", "Book the free session for day 1 if you can");
+    let s = step("Warm up", t.warm);
+    tick(s, id + "warm", "Walk on a treadmill or pedal a bike at an easy pace");
+    s.append(el("p", "You should still be able to talk."));
 
-    s = step("Check in and look around", t.arrive);
-    s.append(el("p", "At the desk, say:"), el("q", "\u201CHi, it's my first time here. Is there anything I need to do before I start?\u201D"));
-    if (a.gear === "unsure") s.append(el("q", "\u201CWhere are the beginner machines?\u201D"));
-    s.append(el("p", "Find the lockers, the toilet, the water and the exits. Then one slow walk around the floor."));
-
-    s = step("Warm up", t.warm);
-    s.append(el("p", "Walk on a treadmill or pedal a bike at an easy pace. You should still be able to talk."));
-
-    s = step("Try 3 exercises", t.train);
-    s.append(el("p", a.intro === "yes" ? "If you're with a trainer, let them choose the exercises. Keep asking questions. If not, do these:" : "One push, one pull, one for legs. Any order is fine."));
-    s.append(el("p", "For each one: " + t.rounds + " rounds of 10 to 15 slow reps. Rest about a minute between rounds. Pick a weight you can control without twisting or jerking."));
-    moves.forEach(([type, name, query], i) => {
-      const m = el("div", "", "move"); m.append(el("strong", name), el("small", type));
+    s = step("Try " + t.count + " exercises", t.train);
+    s.append(el("p", "Any order is fine. For each one, do " + t.rounds + " of 10 to 15 slow reps and rest about a minute between rounds. Pick a weight you can control without twisting or jerking."));
+    if (moves.some(m => m[0] === "Plank")) s.append(el("p", "For the plank, hold for 10 to 20 seconds instead."));
+    if (a.gear === "unsure") s.append(el("p", "Can't find a machine? Ask the staff, or skip it today."));
+    moves.forEach(([name, unit]) => {
+      const m = el("div", "", "move"), key = id + slug(name), [logName, logHint] = unit || REPS;
+      tick(m, key, name, "name");
       const link = el("a", "Watch how on YouTube \u2197");
-      link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
-      link.target = "_blank"; link.rel = "noopener noreferrer"; m.append(link);
+      link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " for beginners");
+      link.target = "_blank"; link.rel = "noopener noreferrer"; link.setAttribute("aria-label", "Watch how to do " + name + " on YouTube"); m.append(link);
       const log = el("div", "", "log");
-      field(log, "w" + i, "Weight", "10 kg"); field(log, "r" + i, "Reps", "12, 12"); field(log, "s" + i, "Seat setting", "4");
+      field(log, key + "-w", "Weight", "10 kg"); field(log, key + "-r", logName, logHint); field(log, key + "-s", "Seat setting", "4");
       m.append(log); s.append(m);
     });
     s.append(el("p", "Sharp pain? Stop, and ask the staff."));
 
     s = step("When you're stuck");
-    if (a.help === "ask") {
-      s.append(el("p", "Ask staff, a trainer or the person next to you:"), el("q", "\u201CHow do I use this one?\u201D"), el("q", "\u201CWhat do beginners usually do wrong on this?\u201D"));
-    } else {
-      s.append(el("p", "Read the name on the machine. Stand to the side, search that name, watch one video, then try it right away. Still unsure? Skip it today."));
-    }
+    s.append(el("p", "Read the name on the machine. Stand to the side, watch one video, then try it right away. Still unsure? Skip it today, or ask the staff:"), el("q", "\u201CHow do I use this one?\u201D"));
     s.append(el("p", "Someone on the machine you want?"), el("q", "\u201CHey, how many sets have you got left?\u201D"));
 
-    s = step(WORRY[a.worry][0]); s.append(el("p", WORRY[a.worry][1]));
+    // One worry gets its own card. Several share one card, so the plan stays short.
+    const worries = a.worry.filter(w => WORRY[w]);
+    if (worries.length === 1) { s = step(WORRY[worries[0]][0]); s.append(el("p", WORRY[worries[0]][1])); }
+    if (worries.length > 1) {
+      s = step("For your worries");
+      worries.forEach(w => { const box = el("div", "", "worry"); box.append(el("strong", WORRY[w][0]), el("p", WORRY[w][1])); s.append(box); });
+    }
 
-    s = step("Before you leave", t.end);
-    tick(s, "e1", "Wipe the machine and put weights back");
+    s = step("Before you leave");
+    tick(s, id + "wipe", "Wipe the machine and put weights back");
     const label = el("label", "One thing that confused me today"), area = document.createElement("textarea");
-    area.maxLength = 300; area.placeholder = "e.g. How high should the seat be?"; label.append(keep(area, "q1")); s.append(label);
-    s.append(el("p", "That's your first question for visit 2. Do the same 3 exercises again, then add one new thing."));
+    area.maxLength = 300; area.placeholder = "e.g. How high should the seat be?"; label.append(keep(area, id + "question")); s.append(label);
     plan.hidden = false;
   }
 
+  // The copy is only a tick list: warm-up and exercise names.
   function asText() {
-    const out = ["MY FIRST GYM VISIT", $("goal").textContent];
-    steps.querySelectorAll(".step").forEach(box => {
-      out.push("", [...box.querySelector("h3").children].map(x => x.textContent).join(" - ").toUpperCase());
-      box.querySelectorAll(":scope > p, :scope > q, :scope > .check, :scope > .move, :scope > label:not(.check)").forEach(n => {
-        if (n.matches(".check")) out.push((n.querySelector("input").checked ? "[x] " : "[ ] ") + n.textContent);
-        else if (n.matches(".move")) {
-          out.push("- " + n.querySelector("strong").textContent);
-          const log = [...n.querySelectorAll(".log label")].filter(l => l.querySelector("input").value).map(l => l.textContent + ": " + l.querySelector("input").value);
-          if (log.length) out.push("  " + log.join(", "));
-        } else if (n.matches("label")) { const v = n.querySelector("textarea").value; if (v) out.push("My question: " + v); }
-        else out.push(n.textContent);
-      });
-    });
-    out.push("", "Made with https://xshawalx.com/fitness/first-gym-visit/");
-    return out.join("\n");
+    const line = c => (c.querySelector("input").checked ? "[x] " : "[ ] ") + c.textContent;
+    const [warm, ...moves] = [...steps.querySelectorAll(".step:first-child .check, .check.name")].map(line);
+    return ["WARM UP", warm, "", "EXERCISES", ...moves, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
   }
+  const read = () => { const d = new FormData(form); return { day: d.get("day"), time: d.get("time"), gear: d.get("gear"), worry: d.getAll("worry") }; };
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    saved.answers = Object.fromEntries(new FormData(form)); save(); render(saved.answers);
+    saved.answers = read(); save(); render(saved.answers);
     plan.focus({ preventScroll: true }); plan.scrollIntoView();
     window.dispatchEvent(new CustomEvent("xshawalx:analytics", { detail: { event: "plan_made", slug: "first-gym-visit" } }));
   });
@@ -148,12 +137,16 @@
       area.remove(); status.textContent = ok ? "Copied. Paste it into your notes app." : "Copy didn't work here. Take a screenshot instead.";
     }
   });
+  // Clears ticks and notes for the day on screen. The other days stay.
   $("clear").addEventListener("click", () => {
-    saved = { answers: null, fields: {} }; save(); form.reset(); plan.hidden = true; form.scrollIntoView();
+    const id = "d" + saved.answers.day + "-";
+    for (const k of Object.keys(saved.fields)) if (k.startsWith(id)) delete saved.fields[k];
+    saved.answers = null; save(); plan.hidden = true; form.scrollIntoView();
   });
 
-  if (saved.answers && TIMES[saved.answers.time] && WORRY[saved.answers.worry]) {
-    for (const [name, value] of Object.entries(saved.answers)) { const r = form.querySelector(`input[name="${name}"][value="${value}"]`); if (r) r.checked = true; }
-    render(saved.answers);
+  const old = saved.answers;
+  if (old && DAYS[old.day] && TIMES[old.time] && Array.isArray(old.worry)) {
+    for (const [name, value] of Object.entries(old)) form.querySelectorAll(`input[name="${name}"]`).forEach(i => { i.checked = [].concat(value).includes(i.value); });
+    render(old);
   }
 })();
