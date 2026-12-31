@@ -76,7 +76,6 @@
 
     let s = step("Warm up", t.warm);
     tick(s, id + "warm", "Walk on a treadmill or pedal a bike at an easy pace");
-    s.append(el("p", "You should still be able to talk."));
 
     s = step("Try " + t.count + " exercises", t.train);
     s.append(el("p", "Any order is fine. For each one, do " + t.rounds + " of 10 to 15 slow reps and rest about a minute between rounds. Pick a weight you can control without twisting or jerking."));
@@ -113,11 +112,12 @@
     plan.hidden = false;
   }
 
-  // The copy is only a tick list: warm-up and exercise names.
+  // The copy is only a tick list: today's date, warm-up and exercise names.
   function asText() {
     const line = c => (c.querySelector("input").checked ? "[x] " : "[ ] ") + c.textContent;
     const [warm, ...moves] = [...steps.querySelectorAll(".step:first-child .check, .check.name")].map(line);
-    return ["WARM UP", warm, "", "EXERCISES", ...moves, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
+    const d = new Date(), month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[d.getMonth()];
+    return [`Training Log (${d.getDate()} ${month} ${d.getFullYear()})`, "", "Warm Up:", warm, "", "Exercises", ...moves, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
   }
   const read = () => { const d = new FormData(form); return { day: d.get("day"), time: d.get("time"), gear: d.get("gear"), worry: d.getAll("worry") }; };
 
