@@ -112,10 +112,15 @@
     plan.hidden = false;
   }
 
-  // The copy is only a tick list: today's date, warm-up, exercise names, and the note if there is one.
+  // The copy is only a tick list: today's date, warm-up, exercises with what was logged, and the note if there is one.
   function asText() {
     const line = c => (c.querySelector("input").checked ? "[x] " : "[ ] ") + c.textContent;
-    const [warm, ...moves] = [...steps.querySelectorAll(".step:first-child .check, .check.name")].map(line);
+    const warm = line(steps.querySelector(".check"));
+    // Under each exercise, one line with only the boxes that were filled in.
+    const moves = [...steps.querySelectorAll(".move")].flatMap(m => {
+      const log = [...m.querySelectorAll(".log label")].map(l => [l.textContent, l.querySelector("input").value.trim()]).filter(x => x[1]).map(x => x.join(": ")).join(" | ");
+      return [line(m.querySelector(".check")), ...(log ? ["    " + log] : [])];
+    });
     const note = steps.querySelector("textarea").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => "- " + l);
     const confused = note.length ? ["", "One thing that confused me today", "", ...note] : [];
     const d = new Date(), month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[d.getMonth()];
