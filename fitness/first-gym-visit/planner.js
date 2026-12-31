@@ -122,9 +122,9 @@
       return [line(m.querySelector(".check")), ...(log ? ["    " + log] : [])];
     });
     const note = steps.querySelector("textarea").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => "- " + l);
-    const confused = note.length ? ["", "One thing that confused me today", "", ...note] : [];
+    const confused = note.length ? ["", "One thing that confused me today:", ...note] : [];
     const d = new Date(), month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[d.getMonth()];
-    return [`Training Log (${d.getDate()} ${month} ${d.getFullYear()})`, "", "Warm Up:", warm, "", "Exercises", ...moves, ...confused, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
+    return [`Training Log (${d.getDate()} ${month} ${d.getFullYear()})`, "", "Warm Up:", warm, "", "Exercises:", ...moves, ...confused, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
   }
   const read = () => { const d = new FormData(form); return { day: d.get("day"), time: d.get("time"), gear: d.get("gear"), worry: d.getAll("worry") }; };
 
