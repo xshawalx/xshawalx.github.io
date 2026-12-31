@@ -93,13 +93,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--raised);color:var(--ink)}.social svg{width:19px;height:19px}.social b{font:700 21px/1 Georgia,"Times New Roman",serif}.social a:hover{background:var(--accent);color:var(--on)}.social a:focus-visible{border-radius:50%}
 
 /* Ebook card: colours come from the book cover */
-.hero+.ebook-section{margin-top:0}
-.ebook{display:grid;grid-template-columns:124px minmax(0,1fr);align-items:center;gap:18px;padding:16px;border:1px solid #28503f;border-radius:16px;background:#10291f;color:#fdf3e1}
-.ebook img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
-.ebook-text{display:grid;gap:16px;font-size:17px;line-height:1.45;color:#fdf3e1}
-.ebook-btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border-radius:10px;background:#efb94a;color:#14211a;font-size:16px;font-weight:680;text-align:center}
-.ebook:hover .ebook-btn{background:#fdf3e1}.ebook:focus-visible{border-radius:16px}
-@media(min-width:560px){.ebook{grid-template-columns:168px minmax(0,1fr);gap:26px;padding:22px}.ebook-text{font-size:20px;gap:20px}.ebook-btn{justify-self:start;padding-inline:26px}}
+.ebook-section{margin-top:26px}.hero+.ebook-section{margin-top:0}
+.ebook{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:16px;padding:12px;border:1px solid #28503f;border-radius:14px;background:#10291f;color:#fdf3e1}
+.ebook img{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.ebook-text{display:grid;gap:11px;font-size:16px;line-height:1.45}
+.ebook-btn{display:flex;align-items:center;justify-content:center;justify-self:start;min-height:40px;padding:6px 18px;border-radius:9px;background:#efb94a;color:#14211a;font-size:15px;font-weight:680}
+.ebook:hover .ebook-btn{background:#fdf3e1}.ebook:focus-visible{border-radius:14px}
 
 /* AI Agents */
 .chat{padding:15px 16px;border-radius:4px 16px 16px 16px;background:var(--raised);font-size:15px}.chat p+p{margin-top:10px}.chat ol{margin:4px 0 0;padding-left:20px}
@@ -114,5 +113,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 .signup h2{margin:0 40px 6px 0}.signup p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .signup-send{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;background:var(--ink);color:#111112;font:inherit;font-weight:650;cursor:pointer}
 .signup-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer}
-@media(max-width:359px){.ebook{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:13px}main{padding-inline:15px}.share-row{gap:7px}h1{font-size:30px}.social{gap:5px}.ebook-text{font-size:16px}}
+@media(max-width:359px){.ebook{grid-template-columns:84px minmax(0,1fr);gap:13px}main{padding-inline:15px}.share-row{gap:7px}h1{font-size:30px}.social{gap:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
