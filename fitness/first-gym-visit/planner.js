@@ -112,12 +112,14 @@
     plan.hidden = false;
   }
 
-  // The copy is only a tick list: today's date, warm-up and exercise names.
+  // The copy is only a tick list: today's date, warm-up, exercise names, and the note if there is one.
   function asText() {
     const line = c => (c.querySelector("input").checked ? "[x] " : "[ ] ") + c.textContent;
     const [warm, ...moves] = [...steps.querySelectorAll(".step:first-child .check, .check.name")].map(line);
+    const note = steps.querySelector("textarea").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => "* " + l);
+    const confused = note.length ? ["", "One thing that confused me today", "", ...note] : [];
     const d = new Date(), month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[d.getMonth()];
-    return [`Training Log (${d.getDate()} ${month} ${d.getFullYear()})`, "", "Warm Up:", warm, "", "Exercises", ...moves, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
+    return [`Training Log (${d.getDate()} ${month} ${d.getFullYear()})`, "", "Warm Up:", warm, "", "Exercises", ...moves, ...confused, "", "Made with https://xshawalx.com/fitness/first-gym-visit/"].join("\n");
   }
   const read = () => { const d = new FormData(form); return { day: d.get("day"), time: d.get("time"), gear: d.get("gear"), worry: d.getAll("worry") }; };
 
